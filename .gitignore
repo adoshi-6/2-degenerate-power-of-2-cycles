@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.edges
+peel_all
+*.exe
+.DS_Store

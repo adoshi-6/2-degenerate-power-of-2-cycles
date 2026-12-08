@@ -1,0 +1,61 @@
+name: Verify Scripts and Controls
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify SHA256SUMS
+        working-directory: scripts
+        run: sha256sum -c SHA256SUMS.txt
+
+      - name: Audit 13-vertex 19-edge block
+        working-directory: scripts
+        run: python3 step1_block13_audit.py
+
+      - name: Run first-hit study (PG(2,3), GQ(3,3), Levi(H(3)))
+        working-directory: scripts
+        run: python3 task3_first_hit_study.py
+
+      - name: Compile C++ peeler and run positive/negative controls
+        working-directory: scripts
+        run: |
+          g++ -O3 -fopenmp step1_peel_all.cpp -o peel_all
+          cat > ctrl_g6.edges << 'EOF'
+          6 10
+          0 2
+          0 3
+          0 4
+          0 5
+          1 2
+          1 3
+          1 4
+          1 5
+          2 3
+          4 5
+          EOF
+          ./peel_all ctrl_g6.edges
+          cat > ctrl_k5.edges << 'EOF'
+          5 10
+          0 1
+          0 2
+          0 3
+          0 4
+          1 2
+          1 3
+          1 4
+          2 3
+          2 4
+          3 4
+          EOF
+          set +e
+          ./peel_all ctrl_k5.edges
+          rc=$?
+          set -e
+          test "$rc" -eq 2
