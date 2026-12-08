@@ -59,3 +59,40 @@ jobs:
           rc=$?
           set -e
           test "$rc" -eq 2
+          # Closer negative control: 78-vertex PG(2,3) triangle-gadget graph (critical) vs +1 chord between two deg-3 vertices (non-critical)
+          python3 - << 'PY'
+          from task3_first_hit_study import build_levi_PG2_3
+          from task1_audit_theorem2b_k4 import eulerian_circuit_arcs
+          q_edges, W = build_levi_PG2_3()
+          h = 2 * W
+          cyl = [(u, W + v, False) for u, v in q_edges]
+          arcs = eulerian_circuit_arcs(h, cyl)
+          in_arcs = [[] for _ in range(h)]
+          for idx, (u, v, _) in enumerate(arcs):
+              in_arcs[v].append(idx)
+          edges = []
+          for idx, (u, v, _) in enumerate(arcs):
+              x = h + idx
+              edges.append((u, x)); edges.append((x, v))
+          for v in range(h):
+              i1, i2 = in_arcs[v]
+              edges.append((h + i1, h + i2))
+          n = h + len(arcs)
+          with open("ctrl_pg78.edges", "w") as f:
+              f.write(f"{n} {len(edges)}\n")
+              for a, b in edges: f.write(f"{a} {b}\n")
+          # Add 1 extra chord between two non-adjacent degree-3 vertices
+          adj = [set() for _ in range(n)]
+          for a, b in edges: adj[a].add(b); adj[b].add(a)
+          chord = next((a, b) for a in range(h, n) for b in range(a + 1, n) if b not in adj[a])
+          edges_plus = edges + [chord]
+          with open("ctrl_pg78_chord.edges", "w") as f:
+              f.write(f"{n} {len(edges_plus)}\n")
+              for a, b in edges_plus: f.write(f"{a} {b}\n")
+          PY
+          ./peel_all ctrl_pg78.edges
+          set +e
+          ./peel_all ctrl_pg78_chord.edges
+          rc2=$?
+          set -e
+          test "$rc2" -eq 2
