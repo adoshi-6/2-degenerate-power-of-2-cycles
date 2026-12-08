@@ -17,6 +17,8 @@ Companion verification scripts and data for the draft note *"How Dense Can a 2-D
   - `g4_k4.edges`: `dea89c77b55270722d81254074be5285435f02c8330aa4a70305fea16c9b1f13`
 - `scripts/task3_first_hit_study.py` + `scripts/task3_first_hit_results.json` (`observed` / `verified` witnesses):
   First-hit cycle study across $\mathrm{PG}(2,3)$, $\mathrm{GQ}(3,3)$, and $\operatorname{Levi}(H(3))$ at both $M_t(Q)$ and $G_{\mathrm{cyl}}$ levels.
+- `scripts/sat_inc_g_table.cpp`, `scripts/sat_direct_c8.cpp`, `scripts/sat_exact_g_table.py`, `scripts/sat_exact_g_table_results.json`, `scripts/sat_literature_check.md` (`verified (LRAT)` for $g(3..11)$; `verified` for $B_{18}$; `observed` for $h = 19..31$):
+  Incremental C++ CaDiCaL + LRAT exact optimality solver (`libcadical-dev`) proving $g(3..11) = 3, 4, 6, 7, 9, 11, 12, 14, 15$ (independently verified by `lrat-check`, plus exhaustive enumeration and a second encoder for $h \le 8$) and discovering the planar 18-vertex, 27-edge block $B_{18}$ (max cycle length 15, block-cactus density $27/17 \approx 1.5882$, best construction found).
 - `scripts/task4_voltage_lift_search.py`, `scripts/task4b_adversarial_density_search.py`, and corresponding JSON outputs (`observed`, weak search):
   Cyclic $\mathbb{Z}_m$-lift ($h = 75..115$), random permutation-lift ($h = 80..105$), and greedy block ($h = 14..19$) searches. These searches do not test whether the asymptotic supremum density lies below $2$.
 

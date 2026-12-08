@@ -1,0 +1,37 @@
+{
+  "solver": "sat_inc_g_table.cpp (libcadical-dev 1.7.4, g++ 14.2.0 -O3) + cadical --lrat --no-binary + lrat-check",
+  "cross_validation": {
+    "pure_python_enum_h3_to_h8": "EXACT MATCH (g(3)=3, g(4)=4, g(5)=6, g(6)=7, g(7)=9, g(8)=11)",
+    "secondary_sat_encoder_h3_to_h8": "EXACT MATCH",
+    "lrat_verified_h4_to_h11": "ALL VERIFIED (c VERIFIED by lrat-check; h=11 via sat_direct_c8.cpp 417,390 clauses)"
+  },
+  "table": [
+    {"h": 3, "g_h": 3, "status": "proved_optimal", "lrat": false, "basis": "2h-3 upper bound", "cactus": "3/2", "ratio": 1.5},
+    {"h": 4, "g_h": 4, "status": "proved_optimal", "lrat": true, "elapsed_sec": 0.004, "cactus": "4/3", "ratio": 1.333333},
+    {"h": 5, "g_h": 6, "status": "proved_optimal", "lrat": true, "elapsed_sec": 0.004, "cactus": "6/4", "ratio": 1.5},
+    {"h": 6, "g_h": 7, "status": "proved_optimal", "lrat": true, "elapsed_sec": 0.005, "cactus": "7/5", "ratio": 1.4},
+    {"h": 7, "g_h": 9, "status": "proved_optimal", "lrat": true, "elapsed_sec": 0.006, "cactus": "9/6", "ratio": 1.5},
+    {"h": 8, "g_h": 11, "status": "proved_optimal", "lrat": true, "elapsed_sec": 0.004, "cactus": "11/7", "ratio": 1.571429},
+    {"h": 9, "g_h": 12, "status": "proved_optimal", "lrat": true, "elapsed_sec": 1.260, "cactus": "12/8", "ratio": 1.5},
+    {"h": 10, "g_h": 14, "status": "proved_optimal", "lrat": true, "elapsed_sec": 2.141, "cactus": "14/9", "ratio": 1.555556},
+    {"h": 11, "g_h": 15, "status": "proved_optimal", "lrat": true, "basis": "direct-C8 417,390 clauses", "cactus": "15/10", "ratio": 1.5},
+    {"h": 12, "g_h_lower": 17, "status": "lower_bound_timeout_120s", "lrat": false, "cactus": "17/11", "ratio": 1.545455},
+    {"h": 13, "g_h_lower": 19, "status": "lower_bound_timeout_120s", "lrat": false, "cactus": "19/12", "ratio": 1.583333},
+    {"h": 14, "g_h_lower": 20, "status": "lower_bound_timeout_120s", "lrat": false, "cactus": "20/13", "ratio": 1.538462},
+    {"h": 15, "g_h_lower": 22, "status": "lower_bound_timeout_120s", "lrat": false, "cactus": "22/14", "ratio": 1.571429},
+    {"h": 16, "g_h_lower": 23, "status": "lower_bound_timeout_120s", "lrat": false, "cactus": "23/15", "ratio": 1.533333},
+    {"h": 18, "g_h_lower": 27, "status": "verified_witness_beats_19_12", "lrat": false, "cactus": "27/17", "ratio": 1.588235}
+  ],
+  "new_champion_B18": {
+    "h": 18,
+    "edges_count": 27,
+    "planar": true,
+    "two_connected": true,
+    "two_degenerate": true,
+    "block_cactus_density": "27/17",
+    "block_cactus_float": 1.588235,
+    "degree_sequence": [2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 5, 6],
+    "exact_full_cycle_spectrum": {"3": 4, "5": 9, "6": 15, "7": 6, "9": 12, "10": 24, "11": 12, "12": 8, "13": 24, "14": 24, "15": 8},
+    "edges": [[0,1],[0,2],[0,4],[0,5],[0,11],[0,13],[1,5],[1,6],[1,8],[1,16],[2,4],[2,17],[3,10],[3,11],[4,9],[5,7],[5,10],[6,9],[6,17],[7,12],[7,14],[8,12],[10,15],[11,13],[12,14],[13,15],[14,16]]
+  }
+}
