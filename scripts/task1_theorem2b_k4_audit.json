@@ -1,0 +1,57 @@
+{
+  "Q": {
+    "name": "Levi(H(3))",
+    "W": 364,
+    "girth": 12
+  },
+  "instances": [
+    {
+      "t": 2,
+      "W": 364,
+      "h": 728,
+      "L": 264992,
+      "n": 265720,
+      "m": 398944,
+      "excess_L_minus_2h": 263536,
+      "shortfall_2h_minus_L2": 728,
+      "L0": 262808,
+      "L1": 1456,
+      "L2": 728,
+      "M_simple_2deg": true,
+      "R_meta": {
+        "block_vertices": 360,
+        "block_min_nontri_cycle": 18,
+        "ring_blocks": 728,
+        "R_vertices": 262808
+      },
+      "tested_cyl_wire_critical_edges": 5096,
+      "min_nontri_cycle_in_cylinder": 1000000000,
+      "C4_C8_C16_free_certified": true,
+      "elapsed_sec": 28.56
+    },
+    {
+      "t": 4,
+      "W": 364,
+      "h": 1456,
+      "L": 266448,
+      "n": 267904,
+      "m": 402584,
+      "excess_L_minus_2h": 263536,
+      "shortfall_2h_minus_L2": 728,
+      "L0": 262808,
+      "L1": 1456,
+      "L2": 2184,
+      "M_simple_2deg": true,
+      "R_meta": {
+        "block_vertices": 360,
+        "block_min_nontri_cycle": 18,
+        "ring_blocks": 728,
+        "R_vertices": 262808
+      },
+      "tested_cyl_wire_critical_edges": 8736,
+      "min_nontri_cycle_in_cylinder": 20,
+      "C4_C8_C16_free_certified": true,
+      "elapsed_sec": 102.01
+    }
+  ]
+}

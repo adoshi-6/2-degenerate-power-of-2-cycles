@@ -1,0 +1,56 @@
+{
+  "verifier": "step1_peel_all.cpp (g++ 14.2.0 -O3 -fopenmp, 4 CPU threads, GPU 0%)",
+  "generator": "step1_export_k4_graphs.py",
+  "coverage": "verified for all edges",
+  "controls": [
+    {
+      "name": "G_6 (positive control, 3-core-critical)",
+      "n": 6,
+      "m": 10,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "K_5 (negative control, not 3-core-critical)",
+      "n": 5,
+      "m": 10,
+      "failed": 10,
+      "exit_code": 2
+    },
+    {
+      "name": "Two K_4s + bridge (negative control, not 3-core-critical)",
+      "n": 8,
+      "m": 13,
+      "failed": 13,
+      "exit_code": 2
+    }
+  ],
+  "instances": [
+    {
+      "t": 2,
+      "file": "g2_k4.edges",
+      "sha256": "b0a1b2c62c8dc6361e52baa21b2859882d59b68e2fbf760a7c71371a45b5dbaf",
+      "n": 265720,
+      "m": 398944,
+      "min_deg": 3,
+      "max_deg": 4,
+      "edges_tested": 398944,
+      "failed": 0,
+      "elapsed_sec": 394.05
+    },
+    {
+      "t": 4,
+      "file": "g4_k4.edges",
+      "sha256": "dea89c77b55270722d81254074be5285435f02c8330aa4a70305fea16c9b1f13",
+      "n": 267904,
+      "m": 402584,
+      "min_deg": 3,
+      "max_deg": 4,
+      "edges_tested": 402584,
+      "failed": 0,
+      "elapsed_sec": 407.80
+    }
+  ],
+  "total_edges_verified": 801528,
+  "total_failures": 0
+}

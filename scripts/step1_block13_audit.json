@@ -1,0 +1,196 @@
+{
+  "h": 13,
+  "edges_count": 19,
+  "density_E_over_h": 1.461538,
+  "block_cactus_density_E_over_h_minus_1": "19/12",
+  "block_cactus_density_float": 1.583333,
+  "degree_sequence": [
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4
+  ],
+  "two_connected": true,
+  "two_degenerate": true,
+  "power_of_2_cycles_present": [],
+  "exact_simple_cycle_counts": {
+    "3": 3,
+    "5": 6,
+    "6": 10,
+    "7": 4,
+    "9": 4,
+    "10": 8,
+    "11": 4
+  },
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      10,
+      11
+    ]
+  ],
+  "elimination_order": [
+    {
+      "vertex": 2,
+      "remaining_neighbors": [
+        3,
+        4
+      ]
+    },
+    {
+      "vertex": 3,
+      "remaining_neighbors": [
+        0,
+        10
+      ]
+    },
+    {
+      "vertex": 4,
+      "remaining_neighbors": [
+        1,
+        11
+      ]
+    },
+    {
+      "vertex": 9,
+      "remaining_neighbors": [
+        5,
+        6
+      ]
+    },
+    {
+      "vertex": 5,
+      "remaining_neighbors": [
+        7,
+        8
+      ]
+    },
+    {
+      "vertex": 7,
+      "remaining_neighbors": [
+        1,
+        8
+      ]
+    },
+    {
+      "vertex": 1,
+      "remaining_neighbors": [
+        0,
+        6
+      ]
+    },
+    {
+      "vertex": 0,
+      "remaining_neighbors": [
+        6,
+        10
+      ]
+    },
+    {
+      "vertex": 6,
+      "remaining_neighbors": [
+        12
+      ]
+    },
+    {
+      "vertex": 8,
+      "remaining_neighbors": [
+        12
+      ]
+    },
+    {
+      "vertex": 10,
+      "remaining_neighbors": [
+        11
+      ]
+    },
+    {
+      "vertex": 11,
+      "remaining_neighbors": []
+    },
+    {
+      "vertex": 12,
+      "remaining_neighbors": []
+    }
+  ]
+}

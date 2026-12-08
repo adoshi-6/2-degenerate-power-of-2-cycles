@@ -1,0 +1,298 @@
+{
+  "PG(2,3)": {
+    "W": 13,
+    "girth_Q": 6,
+    "elapsed_sec": 1.11,
+    "rows": [
+      {
+        "t": 2,
+        "h": 26,
+        "m_edges": 26,
+        "m_density": 1.0,
+        "girth_Mt": 12,
+        "Mt_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": false,
+          "32": false
+        },
+        "Mt_first_pow2": null,
+        "Gcyl_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": true,
+          "32": true
+        },
+        "Gcyl_first_pow2": 16,
+        "Mt_exact_spectrum_le_18": [
+          12,
+          14
+        ]
+      },
+      {
+        "t": 3,
+        "h": 39,
+        "m_edges": 52,
+        "m_density": 1.3333,
+        "girth_Mt": 6,
+        "Mt_pow2_hits": {
+          "4": false,
+          "8": true,
+          "16": true,
+          "32": false
+        },
+        "Mt_first_pow2": 8,
+        "Gcyl_pow2_hits": null,
+        "Gcyl_first_pow2": null,
+        "Mt_exact_spectrum_le_18": [
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18
+        ]
+      },
+      {
+        "t": 4,
+        "h": 52,
+        "m_edges": 78,
+        "m_density": 1.5,
+        "girth_Mt": 6,
+        "Mt_pow2_hits": {
+          "4": false,
+          "8": true,
+          "16": true,
+          "32": true
+        },
+        "Mt_first_pow2": 8,
+        "Gcyl_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": true,
+          "32": true
+        },
+        "Gcyl_first_pow2": 16,
+        "Mt_exact_spectrum_le_18": [
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18
+        ]
+      },
+      {
+        "t": 5,
+        "h": 65,
+        "m_edges": 104,
+        "m_density": 1.6,
+        "girth_Mt": 6,
+        "Mt_pow2_hits": {
+          "4": false,
+          "8": true,
+          "16": true,
+          "32": true
+        },
+        "Mt_first_pow2": 8,
+        "Gcyl_pow2_hits": null,
+        "Gcyl_first_pow2": null
+      },
+      {
+        "t": 6,
+        "h": 78,
+        "m_edges": 130,
+        "m_density": 1.6667,
+        "girth_Mt": 6,
+        "Mt_pow2_hits": {
+          "4": false,
+          "8": true,
+          "16": true,
+          "32": true
+        },
+        "Mt_first_pow2": 8,
+        "Gcyl_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": true,
+          "32": true
+        },
+        "Gcyl_first_pow2": 16
+      }
+    ]
+  },
+  "GQ(3,3)": {
+    "W": 40,
+    "girth_Q": 8,
+    "elapsed_sec": 0.03,
+    "rows": [
+      {
+        "t": 2,
+        "h": 80,
+        "m_edges": 80,
+        "m_density": 1.0,
+        "girth_Mt": 80,
+        "Mt_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": false,
+          "32": false
+        },
+        "Mt_first_pow2": null,
+        "Gcyl_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": true,
+          "32": true
+        },
+        "Gcyl_first_pow2": 16
+      },
+      {
+        "t": 3,
+        "h": 120,
+        "m_edges": 160,
+        "m_density": 1.3333,
+        "girth_Mt": 8,
+        "Mt_pow2_hits": {
+          "4": false,
+          "8": true,
+          "16": true,
+          "32": true
+        },
+        "Mt_first_pow2": 8,
+        "Gcyl_pow2_hits": null,
+        "Gcyl_first_pow2": null
+      },
+      {
+        "t": 4,
+        "h": 160,
+        "m_edges": 240,
+        "m_density": 1.5,
+        "girth_Mt": 8,
+        "Mt_pow2_hits": {
+          "4": false,
+          "8": true,
+          "16": true,
+          "32": true
+        },
+        "Mt_first_pow2": 8,
+        "Gcyl_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": true,
+          "32": true
+        },
+        "Gcyl_first_pow2": 16
+      },
+      {
+        "t": 6,
+        "h": 240,
+        "m_edges": 400,
+        "m_density": 1.6667,
+        "girth_Mt": 8,
+        "Mt_pow2_hits": {
+          "4": false,
+          "8": true,
+          "16": true,
+          "32": true
+        },
+        "Mt_first_pow2": 8,
+        "Gcyl_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": true,
+          "32": true
+        },
+        "Gcyl_first_pow2": 16
+      }
+    ]
+  },
+  "Levi(H(3))": {
+    "W": 364,
+    "girth_Q": 12,
+    "elapsed_sec": 0.78,
+    "rows": [
+      {
+        "t": 2,
+        "h": 728,
+        "m_edges": 728,
+        "m_density": 1.0,
+        "girth_Mt": 12,
+        "Mt_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": false,
+          "32": false
+        },
+        "Mt_first_pow2": null,
+        "Gcyl_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": false,
+          "32": true
+        },
+        "Gcyl_first_pow2": 32
+      },
+      {
+        "t": 3,
+        "h": 1092,
+        "m_edges": 1456,
+        "m_density": 1.3333,
+        "girth_Mt": 12,
+        "Mt_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": true,
+          "32": true
+        },
+        "Mt_first_pow2": 16,
+        "Gcyl_pow2_hits": null,
+        "Gcyl_first_pow2": null
+      },
+      {
+        "t": 4,
+        "h": 1456,
+        "m_edges": 2184,
+        "m_density": 1.5,
+        "girth_Mt": 12,
+        "Mt_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": true,
+          "32": true
+        },
+        "Mt_first_pow2": 16,
+        "Gcyl_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": false,
+          "32": true
+        },
+        "Gcyl_first_pow2": 32
+      },
+      {
+        "t": 6,
+        "h": 2184,
+        "m_edges": 3640,
+        "m_density": 1.6667,
+        "girth_Mt": 12,
+        "Mt_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": true,
+          "32": true
+        },
+        "Mt_first_pow2": 16,
+        "Gcyl_pow2_hits": {
+          "4": false,
+          "8": false,
+          "16": false,
+          "32": true
+        },
+        "Gcyl_first_pow2": 32
+      }
+    ]
+  }
+}
