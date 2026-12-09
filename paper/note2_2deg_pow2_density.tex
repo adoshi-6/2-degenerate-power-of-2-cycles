@@ -1,0 +1,459 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\.\do\-\do\:\do\/}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\girth}{\operatorname{girth}}
+
+\title[2-Degenerate Graphs Without Power-of-2 Cycles]{How Dense Can a 2-Degenerate Graph Be Without a Power-of-2 Cycle? Constructions, Barriers, and Data}
+
+\author{Aryan Doshi}
+
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+How many edges can a graph have if it can be taken apart one low-degree vertex at a time, and has no cycle of length $4, 8, 16, \dots$? Formally, a $2$-degenerate $n$-vertex graph has at most $2n - 3$ edges; let $c^* \le 2$ be the asymptotic supremum of $|E(G)|/n$ over $2$-degenerate graphs with no power-of-$2$ cycle. By Lemma~3.5 of Ducoffe and Dumitru (\texttt{arXiv:2609.28594v1}), proving $c^* < 2$ would improve the universal $2n/3$ degree-$3$ vertex bound in minimal Erd\H{o}s--Gy\'{a}rf\'{a}s counterexamples.
+
+This note contributes four computational and structural ingredients: (1) an exact LRAT-checked table $g(3..13) = 3, 4, 6, 7, 9, 11, 12, 14, 15, 17, 19$ plus a planar $18$-vertex, $27$-edge block $B_{18}$ (longest cycle $15$, block-cactus density $27/17 \approx 1.5882$, best construction found); (2) a $K = 4$ finite-list barrier family with constant excess $263{,}536$ and $|L|/h \to 2$, with $3$-core criticality checked across all $801{,}528$ edges of $G_2$ and $G_4$; (3) an interval proposition showing every $r$-cycle in $M$ with $s$ non-outgoing-only hubs produces all cycle lengths in $[r + s, r + 2s]$ inside $G(D)$; and (4) a first-hit table on $\mathrm{PG}(2,3)$, $\mathrm{GQ}(3,3)$, and $\operatorname{Levi}(H(3))$. None of these ingredients resolves whether $c^* < 2$. Scripts and data are archived at \url{https://github.com/adoshi-6/2-degenerate-power-of-2-cycles} (tag \texttt{v0.3}).
+\end{abstract}
+
+\maketitle
+
+\section{The Question and Its Link to Erd\H{o}s Problem \texorpdfstring{\#64}{\#64}}
+
+How many edges can a graph have if it can be taken apart one low-degree vertex at a time, and has no cycle of length $4, 8, 16, \dots$? Precisely, a finite simple graph $G = (V, E)$ is \emph{$2$-degenerate} if it can be emptied by repeatedly deleting a vertex of degree at most~$2$. Because each deleted vertex removes at most $2$ edges and the final edge removes $1$, every $2$-degenerate graph on $n \ge 2$ vertices satisfies $|E| \le 2n - 3$, so $|E|/n < 2$ (average degree $< 4$).
+
+Forbidding every simple cycle whose length is a power of~$2$ ($4, 8, 16, 32, \dots$), define
+\begin{equation}\label{eq:sup}
+c^* := \limsup_{n \to \infty} \max \left\{ \frac{|E(G)|}{n} : G \text{ is } 2\text{-degenerate on } n \text{ vertices with no } C_{2^k} \ (k \ge 2) \right\}.
+\end{equation}
+A cactus of triangles is $2$-degenerate, has only $3$-cycles, and achieves density $3/2 = 1.5$. Thus $3/2 \le c^* \le 2$.
+
+The question matters for Erd\H{o}s Problem \#64 (the Erd\H{o}s--Gy\'{a}rf\'{a}s Conjecture: every graph with minimum degree at least~$3$ contains a cycle of length $2^k$). In a minimal counterexample $G$ on $n$ vertices, let $H = \{v : \deg(v) \ge 4\}$, $L = \{v : \deg(v) = 3\}$, $h = |H|$, and $L_i = \{v \in L : |N_G(v) \cap H| = i\}$. Define the auxiliary multigraph $M$ on vertex set $H$ with one edge $xy$ for each $v \in L_2$ whose $H$-neighbors are $\{x, y\}$. By Lemma~3.5 of Ducoffe and Dumitru~\cite{DucoffeDumitru2026}, $M$ is simple, $2$-degenerate, and has no cycle of length $2^k$ for any $k \ge 1$: a double edge ($2$-cycle) in $M$ yields a $4$-cycle in $G$, and any $\ell$-cycle in $M$ ($\ell \ge 3$) subdivides to a $2\ell$-cycle in $G$, excluding every power-of-$2$ length $\ell$ (while any subgraph of $M$ with minimum degree at least~$3$ would be a smaller counterexample). Using only the generic $2$-degenerate bound $|L_2| = |E(M)| \le 2h - 3$ together with $4h \le |L_1| + 2|L_2|$, their Theorem~3.7 yields $|L| \ge 2n/3 + 1$ (equivalently $h \le n/3 - 1$).
+
+If $c^* < 2$ held, say $|E(M)| \le (2 - \varepsilon)h + O(1)$ for some $\varepsilon > 0$, then
+\[
+|L| \ge |L_1| + |L_2| \ge (4h - 2|L_2|) + |L_2| = 4h - |L_2| \ge (2 + \varepsilon)h - O(1),
+\]
+giving $h \le \frac{1}{3 + \varepsilon}n + O(1)$ and breaking the $k = 3$ barrier in general minimal counterexamples.
+
+Two scope clarifications keep this route honest:
+\begin{enumerate}
+  \item \emph{Sufficient route, separate from the conjecture's hypothesis.} A $2$-degenerate graph has no subgraph of minimum degree~$3$, so it lies outside the $\delta(G) \ge 3$ hypothesis of Erd\H{o}s--Gy\'{a}rf\'{a}s. Estimating $c^*$ is an independent extremal problem whose upper bound implies $k > 3$ via Lemma~3.5. (Conversely, if Erd\H{o}s--Gy\'{a}rf\'{a}s is true, every power-of-$2$-cycle-free graph is automatically $2$-degenerate.)
+  \item \emph{Hypotheses recorded before the experiments.} Two hypotheses were recorded before running the experiments below: \textbf{(H1)} $c^* < 2$; \textbf{(H2)} in the layered finite-$K$ barrier family, the first power of~$2$ that appears as a cycle length is near the next power of~$2$ above the avoided list. The data below confirms (H2) on all tested bases and explains it via Proposition~\ref{prop:interval}. The data does \emph{not} test (H1), which remains open.
+\end{enumerate}
+
+\section{Exact Small-Order Maxima and Best Construction Found \texorpdfstring{($B_{18}$, Density $27/17$)}{(B18, Density 27/17)}}
+
+Gluing two triangles along an edge creates a $C_4$, so any $C_4$-free $2$-degenerate graph must separate its triangles. Define $g(h)$ to be the maximum number of edges in a simple $2$-degenerate graph on $h$ vertices with no cycle of length $2^k$ ($k \ge 2$). A maximum can always be taken connected, because adding a bridge between components creates no cycle and preserves $2$-degeneracy. Gluing $q$ copies of any $h$-vertex block with $g(h)$ edges at cut vertices yields a $2$-degenerate power-of-$2$-cycle-free graph on $q(h - 1) + 1$ vertices with $q g(h)$ edges, proving $c^* \ge g(h)/(h - 1)$.
+
+Using CaDiCaL~1.7.3 and \texttt{lrat-check} (details in the reproducibility subsection below), we computed the exact values $g(3), \dots, g(13) = 3, 4, 6, 7, 9, 11, 12, 14, 15, 17, 19$, each with an LRAT-checked UNSAT step at $g(h) + 1$ for $h \ge 4$ (Table~\ref{tab:exactg}). In particular, the $13$-vertex, $19$-edge planar block $B_{13}$ ($19/12 \approx 1.5833$) is optimal on $13$ vertices. At $h = 14$, $k = 21$ was not resolved within $12$ hours under two CaDiCaL configurations (default and \texttt{--unsat --seed=2026}). No prior published table for $g(h)$ or $\operatorname{ex}(n, \{C_{2^k}\})$ was found in our literature check, though absence in a search does not establish priority.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$h$ & $g(h)$ & \textbf{Status} & \textbf{LRAT} & \textbf{Cactus $g(h)/(h-1)$} & \textbf{Decimal} \\
+\midrule
+$3$ & $3$ & Proved optimal ($2h - 3$) & n/a & $3/2$ & $1.5000$ \\
+$4$ & $4$ & Proved optimal & Verified & $4/3$ & $1.3333$ \\
+$5$ & $6$ & Proved optimal & Verified & $6/4$ & $1.5000$ \\
+$6$ & $7$ & Proved optimal & Verified & $7/5$ & $1.4000$ \\
+$7$ & $9$ & Proved optimal & Verified & $9/6$ & $1.5000$ \\
+$8$ & $11$ & Proved optimal & Verified & $11/7$ & $1.5714$ \\
+$9$ & $12$ & Proved optimal ($1.26$\,s) & Verified & $12/8$ & $1.5000$ \\
+$10$ & $14$ & Proved optimal ($2.14$\,s) & Verified & $14/9$ & $1.5556$ \\
+$11$ & $15$ & Proved optimal (direct $C_8$, $417{,}390$ cl.) & Verified & $15/10$ & $1.5000$ \\
+$12$ & $17$ & Proved optimal ($542$\,MB, dep.\ $h=11$) & Verified ($170.2$\,s) & $17/11$ & $1.5455$ \\
+$13$ & $19$ & Proved optimal ($574$\,MB, standalone) & Verified ($195.2$\,s) & $19/12$ & $1.5833$ \\
+\midrule
+$14$ & $\ge 20$ & $k = 21$ unresolved ($12$\,h, $2$ configs) & --- & $20/13$ & $1.5385$ \\
+$15, 16$ & $\ge 22, 23$ & SAT witnesses ($120$\,s lazy cap) & --- & max $22/14$ ($h=15$) & $1.5714$ \\
+$18$ & $\ge 27$ & SAT witness ($1.49$\,s), $B_{18}$ & --- & $27/17$ & $1.5882$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact LRAT-checked values of $g(h)$ for $h = 3, \dots, 13$ (cross-checked by exhaustive enumeration and a second SAT encoder for $h \le 8$; $h = 11..13$ via direct $C_8$ encoding and \texttt{lrat-check}) and verified SAT lower bounds up to $h = 18$.}
+\label{tab:exactg}
+\end{table}
+
+Guided by the $+5$-vertex, $+8$-edge ear motif ($h = 3, 8, 13$), the SAT solver found an $18$-vertex, $27$-edge planar $2$-degenerate block $B_{18}$ in $1.49$\,s (Figure~\ref{fig:block18}; full edge list in the Appendix). It attaches three $5$-vertex, $8$-edge ears onto the three sides of the central triangle $(0, 1, 5)$: the two ears on edges $01$ (internal vertices $\{2, 4, 6, 9, 17\}$) and $05$ ($\{3, 10, 11, 13, 15\}$) are each a $5$-cycle with a triangle at vertex~$0$, whereas the third ear on edge $15$ ($\{7, 8, 12, 14, 16\}$) is an internal triangle $(7, 12, 14)$ joined to $5$ at $7$ and to $1$ by two length-$2$ pendant paths $(12, 8, 1)$ and $(14, 16, 1)$. All three ears supply simple paths of exact lengths $4$ and $5$ between their attachment vertices.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(148,66)
+  % Thick triangle edges: (0,1,5), (0,2,4), (0,11,13), (7,12,14)
+  {\thicklines
+  \put(56.00,26.00){\line(1,0){24.00}}
+  \put(56.00,26.00){\line(-1,0){24.00}}
+  \put(56.00,26.00){\line(-1,-1){12.00}}
+  \put(56.00,26.00){\line(3,4){12.00}}
+  \put(56.00,26.00){\line(-2,1){24.00}}
+  \put(56.00,26.00){\line(-1,1){12.00}}
+  \put(80.00,26.00){\line(-3,4){12.00}}
+  \put(32.00,26.00){\line(1,-1){12.00}}
+  \put(92.00,42.00){\line(1,0){24.00}}
+  \put(92.00,42.00){\line(1,-1){12.00}}
+  \put(32.00,38.00){\line(1,0){12.00}}
+  \put(116.00,42.00){\line(-1,-1){12.00}}}
+  % Thin non-triangle edges (trimmed to hollow-circle rims at deg-2 vertices 3,8,9,15,16,17)
+  {\thinlines
+  \put(80.00,26.00){\line(-1,-1){12.00}}
+  \put(80.00,26.00){\line(4,-1){34.64}}
+  \put(80.00,26.00){\line(3,1){10.67}}
+  \put(32.00,26.00){\line(0,-1){19.60}}
+  \put(33.33,61.56){\line(3,-1){22.67}}
+  \put(32.00,60.60){\line(0,-1){22.60}}
+  \put(44.00,14.00){\line(1,0){10.60}}
+  \put(68.00,42.00){\line(1,0){24.00}}
+  \put(68.00,42.00){\line(-1,1){12.00}}
+  \put(68.00,14.00){\line(-1,0){10.60}}
+  \put(68.00,14.00){\line(-4,-1){34.64}}
+  \put(116.00,18.40){\line(0,1){23.60}}
+  \put(56.00,54.00){\line(-1,0){10.60}}
+  \put(44.00,38.00){\line(0,1){14.60}}
+  \put(104.00,30.00){\line(-1,0){10.60}}}
+  % Central triangle vertices (deg 6, 5, 4 -> large filled circles): 0, 1, 5
+  \put(56,26){\circle*{3.0}}
+  \put(80,26){\circle*{3.0}}
+  \put(68,42){\circle*{3.0}}
+  % Degree-3 vertices (small filled circles): 2, 4, 6, 7, 10, 11, 12, 13, 14
+  \put(32,26){\circle*{2.1}}
+  \put(44,14){\circle*{2.1}}
+  \put(68,14){\circle*{2.1}}
+  \put(92,42){\circle*{2.1}}
+  \put(56,54){\circle*{2.1}}
+  \put(32,38){\circle*{2.1}}
+  \put(116,42){\circle*{2.1}}
+  \put(44,38){\circle*{2.1}}
+  \put(104,30){\circle*{2.1}}
+  % Degree-2 vertices (hollow circles): 3, 8, 9, 15, 16, 17
+  \put(32,62){\circle{2.8}}
+  \put(116,17){\circle{2.8}}
+  \put(56,14){\circle{2.8}}
+  \put(44,54){\circle{2.8}}
+  \put(92,30){\circle{2.8}}
+  \put(32,5){\circle{2.8}}
+  % Labels
+  \put(57.2,22.2){\footnotesize $0$}
+  \put(80.8,22.0){\footnotesize $1$}
+  \put(66.5,44.5){\footnotesize $5$}
+  \put(28.5,25.5){\footnotesize $2$}
+  \put(42.5,10.2){\footnotesize $4$}
+  \put(69.5,11.5){\footnotesize $6$}
+  \put(91.0,44.5){\footnotesize $7$}
+  \put(57.5,55.0){\footnotesize $10$}
+  \put(27.0,37.5){\footnotesize $11$}
+  \put(118.0,41.5){\footnotesize $12$}
+  \put(45.5,39.0){\footnotesize $13$}
+  \put(105.5,29.0){\footnotesize $14$}
+  \put(27.5,61.5){\footnotesize $3$}
+  \put(118.5,16.0){\footnotesize $8$}
+  \put(55.0,16.5){\footnotesize $9$}
+  \put(38.2,53.0){\footnotesize $15$}
+  \put(90.5,32.5){\footnotesize $16$}
+  \put(27.0,3.5){\footnotesize $17$}
+\end{picture}
+\caption{Crossing-free planar drawing of the $18$-vertex, $27$-edge $2$-degenerate block $B_{18}$. Large filled circles ($0, 1, 5$, degrees $6, 5, 4$) form the central triangle; small filled circles have degree~$3$; hollow circles ($3, 8, 9, 15, 16, 17$) have degree~$2$. Thick edges mark the four triangles. Every simple cycle has length at most~$15$ (zero $C_4, C_8, C_{16}$), giving block-cactus density $27/17 \approx 1.5882$.}
+\label{fig:block18}
+\end{figure}
+
+Exact verified properties of $B_{18}$ (reproducible directly from the $27$-edge list in the Appendix):
+\begin{itemize}
+  \item $18$ vertices, $27$ edges, planar, $2$-connected, $2$-degenerate (the natural vertex order $0, 1, \dots, 17$ has backward degree at most~$2$ at every vertex), degree sequence $(2^6, 3^9, 4, 5, 6)$.
+  \item Exact full simple cycle spectrum: $\{3: 4,\ 5: 9,\ 6: 15,\ 7: 6,\ 9: 12,\ 10: 24,\ 11: 12,\ 12: 8,\ 13: 24,\ 14: 24,\ 15: 8\}$. Because its longest simple cycle has length~$15$, $B_{18}$ contains no cycle of length $16$ or more, and $C_4 = C_8 = 0$.
+\end{itemize}
+
+\begin{remark}[Saturation of the ear motif]
+The $5$-vertex, $8$-edge ear pattern produces blocks at $h = 3, 8, 13, 18$ with $3, 11, 19, 27$ edges ($3/2, 11/7, 19/12, 27/17$), and cannot be extended by the same mechanism. Although the third ear of $B_{18}$ has a different internal shape from the first two, every ear supplies simple paths of lengths $4$ and $5$ between its two attachment vertices. Attaching two ears to the same base edge creates a $C_8$ via $4 + 4 = 8$, and attaching a fourth ear along a cycle of four ears would permit a $C_{16}$ via $4 + 4 + 4 + 4 = 16$. The motif therefore saturates at three ears on the central triangle, where cycles traversing all three ears have lengths in $[12, 15]$, stopping one edge short of~$16$.
+\end{remark}
+
+In addition, incremental SAT witness searches across $h = 19, \dots, 31$ at the exact threshold $k = \lfloor 27(h - 1)/17 \rfloor + 1$ ($20$\,s per size, $3{,}800$--$10{,}900$ iterations and $186{,}000$--$245{,}000$ blocked $C_8/C_{16}$ cycles per size) found no block up to $h = 31$ with block-cactus density above $27/17$. We therefore report $27/17 \approx 1.5882$ strictly as the best construction found.
+
+\subsection*{Reproducibility and encoding details}
+\begin{sloppypar}
+In our SAT encoding, each pair $\{u, v\}$ has an edge variable $e_{uv}$, and vertex labels $0, \dots, h - 1$ serve as a degeneracy order: exact biconditional sequential counters enforce backward degree $d_{\mathrm{back}}(v) \le 2$ for every $v \ge 2$. Fixing $e_{01} = 1$ is without loss of generality for any $2$-degenerate graph with at least one edge: letting $j \ge 1$ be the smallest index in a degeneracy order with a backward neighbor $v_i$ ($i < j$), the prefix $\{v_0, \dots, v_{j-1}\}$ is independent, so moving $v_i$ and $v_j$ to positions $0$ and $1$ preserves $d_{\mathrm{back}}(v) \le 2$ for every vertex. The edge-count constraint $|E| \ge k$ is encoded as $\sum_{v=2}^{h-1} (2 - d_{\mathrm{back}}(v)) \le 2h - 3 - k$; because deleting an edge preserves $2$-degeneracy and cycle-freeness, forbidding at least $k$ edges is equivalent to forbidding exactly $k$ edges. Whenever $k \ge g(h - 1) + 2$, every valid graph has $\delta(G) \ge 2$; thus the $h = 12$ ($k = 18$, enforcing $\delta(G) \ge 2$) proof depends on $g(11) = 15$, whereas $h = 13$ ($k = 20$, no minimum-degree constraint) is standalone.
+
+All $C_4$ cycles are forbidden directly; $C_8$ is forbidden lazily for $h \le 10$ and directly for $h = 11, 12, 13$ (matching $\binom{h}{8}\cdot 7!/2$: $415{,}800$ in $417{,}390$ total clauses at $h=11$, $1{,}247{,}400$ in $1{,}249{,}602$ at $h=12$, and $3{,}243{,}240$ in $3{,}246{,}073$ at $h=13$). For $h = 11..13$, the UNSAT side rests on this single encoding, validated by soundness controls for $h \le 10$, a second independent SAT encoder at $h \le 8$, and an independent pure-Python branch-and-bound enumerator at $h \le 8$ (the only fully independent non-SAT check), while the SAT side is independently confirmed by witness graphs with $15, 17, 19$ edges.
+
+\paragraph{How to reproduce a certificate.}
+The bulk LRAT proofs at $h = 12$ ($542{,}120{,}422$ bytes, $542$\,MB, checked in $170.17$\,s) and $h = 13$ ($574{,}001{,}596$ bytes, $574$\,MB, checked in $195.19$\,s) are too large to print in this paper and are regenerated instead of stored in git:
+\begin{enumerate}
+  \item Generate the DIMACS CNF for $(h, k)$ using the degeneracy-order, deficit-counter, $C_4$, and direct-$C_8$ clauses above (enforcing $\delta \ge 2$ at $h = 12$, omitted at $h = 13$).
+  \item Run \texttt{cadical -q --lrat --no-binary <cnf> <lrat>} (CaDiCaL~1.7.3) and expect exit code~$20$ (\texttt{UNSAT}).
+  \item Run \texttt{lrat-check <cnf> <lrat>} (Debian Trixie \nolinkurl{drat-trim 0.0~git20240428.effa1dc-2}, commit \texttt{effa1dc}, a standard but not formally verified checker) and expect \texttt{c VERIFIED}.
+\end{enumerate}
+Full $64$-character SHA-256 hashes of CNFs, proofs, and checker logs are recorded in the companion repository at tag \texttt{v0.3}; a regenerated proof need not be byte-identical unless the identical solver binary and options are used, so independent reproduction checks that the regenerated CNF matches the pinned CNF hash and that \texttt{lrat-check} prints \texttt{c VERIFIED}.
+\end{sloppypar}
+
+\section{The Finite-\texorpdfstring{$K$}{K} Barrier Family Audited at \texorpdfstring{$K = 4$}{K = 4}}
+
+At the level of the $2$-degenerate graph $M$, the finite-list barrier is elementary: any $4$-regular bipartite graph $Q$ on $2W$ vertices with $\girth(Q) = g_Q > 2^K$ decomposes by K\H{o}nig's theorem into two edge-disjoint $2$-factors $F_{\mathrm{odd}}$ and $F_{\mathrm{even}}$, and stacking them into a $t$-layer cylinder $M_t(Q)$ on $h = tW$ vertices yields a $2$-degenerate graph of girth at least $g_Q > 2^K$ and edge density $|E(M_t(Q))|/h = 2 - 2/t \to 2$. What the longer construction below adds is realizing $M_t(Q)$ inside a $3$-core-critical graph $G_t$ with constant excess $|L(G_t)| - 2h$; for $K = 4$ we verify the construction computationally, and the general-$K$ construction is argued.
+
+To embed $M_t(Q)$ into $G_t$, close layer $t - 1$ back to layer~$0$ with $2W$ virtual edges from $F_{\mathrm{even}}$, orient the resulting $4$-regular graph along an Eulerian circuit into a $2$-in, $2$-out digraph $D$, subdivide every real arc once ($x_{u \to v} \in L_2$) and every virtual arc twice ($p_i, q_i \in L_1$), add a triangle edge between the two incoming subdivision vertices at every hub $v$ (Figure~\ref{fig:gadget}), and attach a connected cubic closure $R$ to the $2W$ vertices $p_i$. Every real hub layer adds $W$ hubs and $2W$ degree-$3$ vertices, leaving the excess $|L(G_t)| - 2h$ constant in $t$.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(150,42)
+  % --- Panel (a): Local orientation in D ---
+  \put(6,38){\small\textbf{(a) $2$-in, $2$-out hub $v$ in digraph $D$}}
+  \put(32,20){\circle*{2.8}}
+  \put(31,14.5){\footnotesize $v$}
+  \put(10,31){\circle*{2.4}}
+  \put(10,9){\circle*{2.4}}
+  \put(54,31){\circle*{2.4}}
+  \put(54,9){\circle*{2.4}}
+  {\thinlines
+  \put(11.2,30.4){\vector(2,-1){19.4}}
+  \put(11.2,9.6){\vector(2,1){19.4}}
+  \put(33.4,20.7){\vector(2,1){19.4}}
+  \put(33.4,19.3){\vector(2,-1){19.4}}}
+  \put(3.5,30){\footnotesize $u_1$}
+  \put(3.5,8){\footnotesize $u_2$}
+  \put(56.5,30){\footnotesize $w_1$}
+  \put(56.5,8){\footnotesize $w_2$}
+
+  % --- Panel (b): Triangle gadget T_v in G(D) ---
+  \put(76,38){\small\textbf{(b) Replaced by triangle $T_v$ in $G(D)$}}
+  \put(76,30){\circle*{2.4}}
+  \put(76,10){\circle*{2.4}}
+  \put(98,30){\circle{2.8}}
+  \put(98,10){\circle{2.8}}
+  \put(118,20){\circle*{2.8}}
+  \put(136,29){\circle{2.8}}
+  \put(136,11){\circle{2.8}}
+  \put(92,33){\footnotesize $x_{u_1 \to v}$}
+  \put(92,4.5){\footnotesize $x_{u_2 \to v}$}
+  \put(117,14.5){\footnotesize $v$}
+  {\thicklines
+  \put(98,11.4){\line(0,1){17.2}}
+  \put(99.2,29.4){\line(2,-1){17.6}}
+  \put(99.2,10.6){\line(2,1){17.6}}}
+  {\thinlines
+  \put(77.2,30){\line(1,0){19.4}}
+  \put(77.2,10){\line(1,0){19.4}}
+  \put(119.3,20.65){\line(2,1){15.4}}
+  \put(119.3,19.35){\line(2,-1){15.4}}}
+  \put(69.5,29.5){\footnotesize $u_1$}
+  \put(69.5,9.5){\footnotesize $u_2$}
+  \put(138.5,28.5){\footnotesize $x_{v \to w_1}$}
+  \put(138.5,10){\footnotesize $x_{v \to w_2}$}
+\end{picture}
+\caption{Local triangle gadget $T_v$. \textbf{(a)} Hub $v$ in an Eulerian orientation $D$ of a $4$-regular graph $M$; filled circles $u_i, w_i$ are hubs of neighboring gadgets. \textbf{(b)} In $G(D)$, $v$ and its two incoming subdivision vertices (hollow circles) form $T_v$ (thick); partner edges of $x_{v \to w_1}$ and $x_{v \to w_2}$ in their next triangles are not shown.}
+\label{fig:gadget}
+\end{figure}
+
+We audited the first previously unchecked case, $K = 4$ (forbidding $C_4, C_8, C_{16}$), using $Q = \operatorname{Levi}(H(3))$, the point-line incidence graph of the split Cayley generalized hexagon $H(3)$ over $\mathbb{F}_3$~\cite{VanMaldeghem1998}, which is a $4$-regular bipartite graph on $364 + 364 = 728$ vertices ($W = 364$) and $1{,}456$ edges with exact girth~$12$.
+
+\begin{lemma}[Closure conditions for avoiding short crossing cycles]\label{lem:closure}
+Let $R$ be a connected cubic graph with $2W$ distinguished attachment vertices $r_0, \dots, r_{2W-1}$, joined by a matching of $2W$ wire edges $(p_i, r_i)$ to the $2W$ distinct non-adjacent virtual subdivision vertices $p_0, \dots, p_{2W-1}$ of $G_{\mathrm{cyl}}$. Suppose that:
+\begin{enumerate}
+  \item every non-triangle simple cycle in $R$ has length at least $2^K + 1$, and
+  \item every pair of distinct attachment vertices $r_i \neq r_j$ satisfies $\operatorname{dist}_R(r_i, r_j) \ge 2^K - 3$.
+\end{enumerate}
+Then $G_t = G_{\mathrm{cyl}} \cup R \cup \{(p_i, r_i)\}$ has no non-triangle simple cycle of length at most $2^K$ contained in $R$ or crossing between $R$ and $G_{\mathrm{cyl}}$.
+\end{lemma}
+
+\begin{proof}
+Non-triangle cycles inside $R$ have length at least $2^K + 1$ by~(1). Any simple cycle $C$ meeting both $R$ and $G_{\mathrm{cyl}}$ must traverse at least two distinct wire edges $(p_i, r_i)$ and $(p_j, r_j)$ ($i \neq j$). Inside $R$, $C$ contains an $r_i$--$r_j$ path of length at least $2^K - 3$ by~(2); outside $R$, $C$ uses the two wire edges plus a $p_i$--$p_j$ path in $G_{\mathrm{cyl}}$ of length at least~$2$ (since $p_i$ and $p_j$ are non-adjacent). Thus $|C| \ge (2^K - 3) + 2 + 2 = 2^K + 1$.
+\end{proof}
+
+An initial closure built from $\mathrm{Petersen} - e$ failed audit when exact cycle enumeration found an $8$-cycle (cycle lengths $\{5, 6, 8, 9\}$). We replaced it with a concrete closure $R$ satisfying Lemma~\ref{lem:closure} at $K = 4$: take $728$ copies of a verified girth-$9$ truncated cubic block $B = \operatorname{Trunc}(H_0) - e$ ($360$ vertices per block, giving $728 \times 360 = 262{,}080$ block vertices, with exact shortest non-triangle cycle~$18$ and terminal distance $\ge 17$) arranged in a ring separated by $728$ attachment vertices $r_0, \dots, r_{727}$ (each incident to two block bridges and one wire to $p_i$). This gives $|V(R)| = 262{,}080 + 728 = 262{,}808$ degree-$3$ vertices in $R$, shortest non-triangle cycle $18 \ge 17$, and pairwise attachment distance $\ge 17 + 2 = 19 > 13$ (yielding crossing cycles of length $\ge 19 + 4 = 23 > 16$).
+
+The audited $t = 2$ and $t = 4$ instances satisfy:
+\begin{itemize}
+  \item $t = 2$: $h = 728$, $|L| = 264{,}992$, $n = 265{,}720$, $m = 398{,}944$, $|L| - 2h = 263{,}536$.
+  \item $t = 4$: $h = 1{,}456$, $|L| = 266{,}448$, $n = 267{,}904$, $m = 402{,}584$, $|L| - 2h = 263{,}536$.
+\end{itemize}
+Thus $G_t$ has \emph{constant excess $|L| - 2h = 263{,}536$ with ratio $|L|/h \to 2$ as $t \to \infty$}. At $t = 4$ itself, $|L|/h \approx 183$ because closure $R$ contributes $262{,}808$ degree-$3$ vertices; no finite near-$2$ instance was materialized.
+
+\begin{sloppypar}
+\paragraph{Verification coverage and controls.}
+Exhaustive per-edge $3$-core peeling (OpenMP C++ compiled with \texttt{g++ 14.2.0 -O3 -fopenmp}, deleting each edge $e$ in turn and peeling all vertices of degree $< 3$ until the $3$-core empties) tested every single edge of both graphs: $398{,}944/398{,}944$ edges of $G_2$ and $402{,}584/402{,}584$ edges of $G_4$ passed with $0$ failures ($801{,}528$ edges total; \textbf{verified for all edges}). Both bulk edge files ($265{,}720$ and $267{,}904$ vertices) are too large to print or commit to git and are regenerated from the construction above, with their full $64$-character SHA-256 hashes pinned in the companion repository at tag \texttt{v0.3}. To confirm the peeler detects non-critical graphs, it was validated on positive controls $G_6$ ($0/10$ failures) and the $78$-vertex $\mathrm{PG}(2,3)$ triangle-gadget graph ($0/130$ failures), and on negative controls $K_5$ ($10/10$ failures), two $K_4$s joined by an edge ($13/13$ failures), and the $78$-vertex $\mathrm{PG}(2,3)$ graph plus one chord between two degree-$3$ vertices ($11/131$ failures, exit code~$2$). Exact BFS verified that the shortest non-triangle cycle inside the cylinder $G_{\mathrm{cyl}}$ at $t = 4$ is $20 > 16$ and inside each block of $R$ is $18 > 16$, while absence of crossing cycles of length $\le 16$ follows from Lemma~\ref{lem:closure} (labeled \textbf{argued} in Table~\ref{tab:claims}).
+\end{sloppypar}
+
+\section{Contiguous Cycle-Length Intervals and First-Hit Data}
+
+Although $G_t$ avoids any fixed finite list $\{C_4, \dots, C_{2^K}\}$, it does not avoid longer powers of~$2$. The following proposition explains why.
+
+\begin{proposition}[Contiguous cycle-length interval in $G(D)$]\label{prop:interval}
+Let $M$ be a $4$-regular simple graph with Eulerian $2$-in, $2$-out orientation $D$, and let $G(D)$ be the triangle-gadget graph of Figure~\ref{fig:gadget}. Let $C_M$ be a simple $r$-cycle in $M$. Call a hub $v \in V(C_M)$ \emph{outgoing-only along $C_M$} if both edges of $C_M$ incident to $v$ are oriented away from $v$ in $D$ (a property of the undirected edge set of $C_M$, independent of traversal direction), and let $s$ be the number of hubs on $C_M$ that are not outgoing-only along $C_M$. Then $s \ge \lceil r/2 \rceil$, and for every integer $\ell \in [r + s, r + 2s]$, $G(D)$ contains a simple cycle of exact length $\ell$.
+\end{proposition}
+
+\begin{proof}
+Each crossing edge of $G(D)$ corresponds to a directed arc of $D$, leaving one triangle $T_u$ at its hub $u$ and entering the next triangle $T_v$ at an incoming vertex $x_{u \to v}$. Therefore no crossing edge can be outgoing at both endpoints, so two outgoing-only hubs cannot be adjacent along $C_M$. At most $\lfloor r/2 \rfloor$ hubs are outgoing-only, giving $s \ge r - \lfloor r/2 \rfloor = \lceil r/2 \rceil$.
+
+Around $C_M$, the $r$ crossing edges join $r$ vertex-disjoint triangles $T_{v_0}, \dots, T_{v_{r-1}}$. At each outgoing-only hub, both crossing edges meet $T_{v_i}$ at $v_i$, contributing $0$ internal edges. At each of the $s$ remaining hubs, the two crossing edges meet $T_{v_i}$ at distinct vertices (either two incoming vertices or one incoming vertex and $v_i$), connected inside $T_{v_i}$ by both a $1$-edge path and a $2$-edge path. Because the triangles $T_{v_i}$ are vertex-disjoint, choosing $1$ or $2$ internal edges at each of the $s$ hubs independently yields a simple cycle in $G(D)$ of length $r + s + j$ for every $j \in \{0, 1, \dots, s\}$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:interval} gives sufficient conditions for cycle lengths in $G(D)$, not a description of all cycles: a simple cycle in $G(D)$ can project to a closed trail in $M$ that visits a hub $v$ twice (once through $v$ via its two outgoing arcs, once through its two incoming vertices). In the closed cylinder $G_{\mathrm{cyl}}$ of Section~3, each virtual arc along $C_M$ ($k_{\mathrm{virt}}$ of them) subdivides a crossing edge once more, shifting the interval rigidly to $[r + s + k_{\mathrm{virt}}, r + 2s + k_{\mathrm{virt}}]$.
+\end{remark}
+
+\begin{corollary}[Orientation constraint to avoid powers of $2$]\label{cor:orient}
+For every simple $r$-cycle $C_M$ in $M$, the interval $[r + s, r + 2s]$ contains $2r$. Let $P$ be the largest power of~$2$ with $P \le 2r$. If $[r + s, r + 2s]$ contains no power of~$2$, then
+\begin{equation}\label{eq:window}
+P - r < s < P - \frac{r}{2}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since $\lceil r/2 \rceil \le s \le r$, we have $r + s \le 2r \le r + 2s$, so $2r \in [r + s, r + 2s]$. Because $P \le 2r < 2P$, avoiding $P$ requires $P < r + s$ (hence $s > P - r$) and avoiding $2P$ requires $r + 2s < 2P$ (hence $s < P - r/2$).
+\end{proof}
+
+In particular, in $G(D)$ (with no virtual arcs), any $r$ that is itself a power of~$2$ makes $P = 2r$ and forces $s > r$, which is impossible (so every $4$-, $8$-, or $16$-cycle in $M$ forces $C_8$, $C_{16}$, or $C_{32}$ in $G(D)$ regardless of orientation). In the closed cylinder $G_{\mathrm{cyl}}$ of Section~3, virtual arcs shift the interval upward by $+k_{\mathrm{virt}}$, so avoiding $C_4, C_8$ in $G_{\mathrm{cyl}}$ (Table~\ref{tab:firsthit}) is consistent with Corollary~\ref{cor:orient}. Just above a power of~$2$, the constraint is severe: for $r = 9$ ($P = 16$),~\eqref{eq:window} forces $7 < s < 11.5$, so $s \in \{8, 9\}$ (at most one outgoing-only hub).
+
+\paragraph{Worked examples from the first-hit table.}
+In our Eulerian orientation of $\operatorname{Levi}(H(3))$ ($g_Q = 12$), the $12$-cycle $(0, 364, 40, 384, 44, 519, 271, 713, 146, 551, 204, 366)$ has $0$ outgoing-only hubs, so $(r, s) = (12, 12)$. Here $P = 16$,~\eqref{eq:window} requires $4 < s < 10$, and $s = 12$ violates the upper bound: Proposition~\ref{prop:interval} produces $[24, 36]$ in $G(D)$ (and $[30, 42]$ in $G_{\mathrm{cyl}}$ at $t = 2$, with $6$ virtual arcs), both containing $32$ (Figure~\ref{fig:interval}). Similarly, on $\mathrm{PG}(2,3)$ ($g_Q = 6$), the $6$-cycle $(0, 14, 4, 16, 8, 23)$ has $(r, s) = (6, 6)$, violating $2 < s < 5$ and producing $[12, 18]$ in $G(D)$ ($[15, 21]$ in $G_{\mathrm{cyl}}$ at $t = 2$), both containing $16$.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(146,34)
+  % Number line from 14 to 40: map x -> 10 + (x - 14) * 5 (so 14->10, 16->20, 24->60, 32->100, 36->120, 40->140)
+  {\thinlines
+  \put(8,14){\vector(1,0){132}}}
+  % Ticks and labels: 16 (P=16), 24 (2r), 32 (2P=32), 36 (r+2s)
+  \put(20,12){\line(0,1){4}}
+  \put(14,7){\footnotesize $P = 16$}
+  \put(60,12){\line(0,1){4}}
+  \put(52,7){\footnotesize $2r = 24$}
+  \put(100,12){\line(0,1){4}}
+  \put(92,7){\footnotesize $2P = 32$}
+  \put(120,12){\line(0,1){4}}
+  \put(117,7){\footnotesize $36$}
+  % Power-of-2 markers (filled dots on axis)
+  \put(20,14){\circle*{2.4}}
+  \put(100,14){\circle*{2.4}}
+  % Safe interval example (r=12, s=8 -> [20, 28], maps to [40, 80]) at y=22
+  {\thicklines
+  \put(40,22){\line(1,0){40}}}
+  \put(40,20.5){\line(0,1){3}}
+  \put(80,20.5){\line(0,1){3}}
+  \put(41,24.5){\footnotesize $s = 8$: $[20, 28]$ avoids $16, 32$}
+  % Worked example (r=12, s=12 -> [24, 36], maps to [60, 120]) at y=30
+  {\thicklines
+  \put(60,30){\line(1,0){60}}}
+  \put(60,28.5){\line(0,1){3}}
+  \put(120,28.5){\line(0,1){3}}
+  \put(61,32.5){\footnotesize Worked $(r,s)=(12,12)$ on $\operatorname{Levi}(H(3))$: $[24, 36]$ hits $32$}
+  % Vertical dashed-style drop indicator at 2P=32 (x=100)
+  {\thinlines
+  \put(100,15.5){\line(0,1){14.5}}}
+  \put(100,30){\circle*{2.0}}
+\end{picture}
+\caption{Contiguous cycle-length interval $[r + s, r + 2s]$ against powers of~$2$ for $r = 12$ ($P = 16$, $2P = 32$). Both intervals contain $2r = 24$. Choosing $s = 8$ satisfies $4 < s < 10$ and stays strictly between $16$ and $32$; the worked $(12, 12)$ cycle on $\operatorname{Levi}(H(3))$ spans $[24, 36]$ and hits $2P = 32$.}
+\label{fig:interval}
+\end{figure}
+
+Table~\ref{tab:firsthit} summarizes the empirical first-hit study across all three generalized polygon bases. In every case, as soon as the cylinder forms ($t = 3$ in $M_t(Q)$, $t = 2$ in $G_{\mathrm{cyl}}$), the exact next power of~$2$ above the avoided list appears. This confirms (H2) for the barrier family and shows that the family does not avoid extra powers of~$2$ by accident; it says nothing about whether $c^* < 2$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Base $Q$} & $W$ & $\girth(Q)$ & \textbf{$M_t(Q)$ avoided} & \textbf{$M_t(Q)$ first hit} & \textbf{$G_{\mathrm{cyl}}$ avoided} & \textbf{$G_{\mathrm{cyl}}$ first hit} \\
+\midrule
+$\mathrm{PG}(2,3)$ & $13$ & $6$ & $C_4$ & $8$ at $t = 3$ (density $4/3$) & $C_4, C_8$ & $16$ at $t = 2$ \\
+$\mathrm{GQ}(3,3)$ & $40$ & $8$ & $C_4$ & $8$ at $t = 3$ (density $4/3$) & $C_4, C_8$ & $16$ at $t = 2$ \\
+$\operatorname{Levi}(H(3))$ & $364$ & $12$ & $C_4, C_8$ & $16$ at $t = 3$ (density $4/3$) & $C_4, C_8, C_{16}$ & $32$ at $t = 2$ \\
+\bottomrule
+\end{tabular}
+\caption{First power-of-$2$ cycle lengths observed in $M_t(Q)$ and $G_{\mathrm{cyl}}(Q, t)$ (witness cycles verified by exact adjacency checks).}
+\label{tab:firsthit}
+\end{table}
+
+\section{Gap to Known Upper Bounds and Limits of the Search Data}
+
+In general graphs (not assumed $2$-degenerate), Sudakov and Verstra\"{e}te~\cite{SudakovVerstraete2008} proved that any $n$-vertex graph without a power-of-$2$ cycle has average degree at most $e^{O(\log^* n)}$, and Liu and Montgomery~\cite{LiuMontgomery2023} proved that an absolute constant average degree $d_0$ suffices. However, $d_0$ comes from sublinear-expander machinery and is uncomputed and astronomical. Inside $2$-degenerate graphs, the average degree is already strictly below~$4$ (edge density $< 2$), so proving $c^* < 2$ requires a threshold far below any known general method.
+
+To test whether structured families exceed $27/17$ past $h = 70$, we tested $4{,}800$ cyclic $\mathbb{Z}_m$-lifts of out-degree-$2$ DAGs ($h \in [75, 115]$, density $1.57$--$1.75$) and $1{,}950$ random non-abelian permutation lifts ($h \in [80, 105]$, density $1.50$--$1.70$). None survived past $C_{16}$ (cyclic lifts) or $C_8$ (random permutation lifts). These negative results do \emph{not} test (H1): abelian lifts suffer from automatic commutator $4$- and $8$-cycles, and unoptimized random permutation lifts hit $C_4$ in over $98\%$ of trials.
+
+\section{Open Questions, Self-Containment, and Claims Ladder}
+
+\subsection*{Self-containment}
+Every mathematical statement in this note is proved or described in the text. Statements resting on computation specify the algorithm and its inputs (Sections~2 and~3, plus the explicit edge list of $B_{18}$ in the Appendix). The companion repository holds only (i) certificates and logs too large to print (plus scripts to regenerate the bulk CNF, LRAT, and $265{,}000$-vertex edge files), and (ii) the code used. A reader can check the claims from the text alone, up to the bulk certificates, which are identified individually in Table~\ref{tab:claims}.
+
+Two concrete questions remain open:
+\begin{enumerate}
+  \item \emph{Exact values beyond $h = 13$:} What are the exact values of $g(14)$ and $g(15)$ (completing the exact table up to the $C_{16}$ threshold) and $g(h)$ for $h \ge 16$ where $C_{16}$ enters?
+  \item \emph{Asymptotic supremum $c^*$:} Does $c^* < 2$ hold? Any single $2$-degenerate power-of-$2$-cycle-free block with $|E|/(h - 1) > 27/17$ would raise the lower bound, whereas proving $c^* \le 2 - \varepsilon$ would immediately yield $h \le n/(3 + \varepsilon) + O(1)$ in Erd\H{o}s Problem \#64.
+\end{enumerate}
+
+\begin{sloppypar}
+All scripts, C++ verifiers, checker logs, JSON data, and SHA-256 manifests are archived at \url{https://github.com/adoshi-6/2-degenerate-power-of-2-cycles} (tag \texttt{v0.3}, commit \texttt{33c53f6053dba9a29ce8\allowbreak 373020951a9c813c1c86}). Large CNF, LRAT, and $265{,}000$-vertex edge files are excluded from git and regenerated by the scripts in Section~2 and Section~3. The repository's continuous-integration workflow verifies the SHA-256 manifest, the $B_{13}$ block audit, the first-hit witnesses, and the C++ peeler positive and negative controls; it does not re-run the $h = 12, 13$ SAT proofs or the $801{,}528$-edge exhaustive peel.
+\end{sloppypar}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{4.6cm}p{2.2cm}p{6.8cm}@{}}
+\toprule
+\textbf{Claim} & \textbf{Status} & \textbf{Basis / Bulk Certificate / Optional Repo Pointer} \\
+\midrule
+Exact $g(3..13) = 3, 4, 6, 7, 9, 11, 12, 14, 15, 17, 19$ & Verified (LRAT) & \raggedright CaDiCaL~1.7.3 + \texttt{lrat-check} (\texttt{c VERIFIED}); $h \le 8$ cross-checked by enumerator and 2nd encoder; $h = 12$ depends on $h = 11$. Bulk certificates: $542$\,MB ($h = 12$) and $574$\,MB ($h = 13$) LRAT proofs, regenerated via \nolinkurl{sat_direct_c8.cpp}\tabularnewline
+$B_{18}$ is planar, $2$-degenerate, max cycle $15$ ($27/17$ cactus) & Verified & \raggedright Full $27$-edge list printed in Appendix; exact full DFS + NetworkX audit (pointer: \nolinkurl{sat_exact_g_table_results.json})\tabularnewline
+$G_2, G_4$ ($K = 4$ on $\operatorname{Levi}(H(3))$) are $3$-core-critical & Verified for all edges & \raggedright Exhaustive OpenMP C++ peel of all $801{,}528$ edges, validated on $G_6$, $K_5$, two $K_4$s, and $\mathrm{PG}(2,3)$+chord. Bulk certificates: $265{,}720$- and $267{,}904$-vertex edge files, regenerated and checked via \nolinkurl{step1_peel_all.cpp}\tabularnewline
+$G_2, G_4$ have constant excess $|L| - 2h = 263{,}536$ & Verified & \raggedright Direct vertex and degree counts from the Section~3 construction (pointer: \nolinkurl{task1_audit_theorem2b_k4.py})\tabularnewline
+$G_{\mathrm{cyl}}$ ($t = 4$) and each $R$-block avoid $C_4, C_8, C_{16}$ & Verified & \raggedright Exact BFS shortest non-triangle cycles $20$ and $18$\tabularnewline
+Full $G_2, G_4$ avoid $C_4, C_8, C_{16}$ crossing $R$ & Argued & \raggedright Lemma~\ref{lem:closure} with verified block terminal distance $\ge 17$, giving crossing cycle length $\ge 23 > 16$\tabularnewline
+Proposition~\ref{prop:interval} and Corollary~\ref{cor:orient} ($[r+s, r+2s]$) & Proved & \raggedright Proved in Section~4; worked $(12,12)$ and $(6,6)$ cycles checked in Python\tabularnewline
+Table~\ref{tab:firsthit} first power-of-$2$ hits (H2) & Observed / verified & \raggedright Witness cycles verified by exact adjacency checks (pointer: \nolinkurl{task3_first_hit_study.py})\tabularnewline
+No block $> 27/17$ found ($h \le 31$) or in lifts ($h \le 115$) & Observed (weak) & \raggedright $20$\,s SAT searches ($h=19..31$) and random lifts; does not test (H1)\tabularnewline
+\bottomrule
+\end{tabular}
+\caption{Claims ladder and self-containment map for tag \texttt{v0.3} (\texttt{33c53f6053dba9a29ce8373020951a9c813c1c86}).}
+\label{tab:claims}
+\end{table}
+
+\section*{Appendix: Explicit Edge List of \texorpdfstring{$B_{18}$}{B18}}
+
+The $18$-vertex, $27$-edge planar $2$-degenerate block $B_{18}$ of Figure~\ref{fig:block18} has vertex set $\{0, 1, \dots, 17\}$ and edge set:
+\begin{center}
+\texttt{0-1\ \ 0-2\ \ 0-4\ \ 0-5\ \ 0-11\ \ 0-13\ \ 1-5\ \ 1-6\ \ 1-8\ \ 1-16\ \ 2-4\ \ 2-17\ \ 3-10\ \ 3-11}\\
+\texttt{4-9\ \ 5-7\ \ 5-10\ \ 6-9\ \ 6-17\ \ 7-12\ \ 7-14\ \ 8-12\ \ 10-15\ \ 11-13\ \ 12-14\ \ 13-15\ \ 14-16}
+\end{center}
+In the natural vertex order $0, 1, \dots, 17$, every vertex $v$ has at most $2$ neighbors $u < v$, certifying $2$-degeneracy directly by inspection. The central triangle is $(0, 1, 5)$ (degrees $6, 5, 4$), the four triangles are $(0, 1, 5)$, $(0, 2, 4)$, $(0, 11, 13)$, and $(7, 12, 14)$, and the degree-$2$ vertices are $\{3, 8, 9, 15, 16, 17\}$.
+
+\begin{thebibliography}{9}
+
+\bibitem{DucoffeDumitru2026}
+G.~Ducoffe and B.~Dumitru,
+\emph{Towards a more structured search for Erd\H{o}s--Gy\'{a}rf\'{a}s counter-examples},
+preprint, \texttt{arXiv:2609.28594v1} (2026).
+
+\bibitem{LiuMontgomery2023}
+H.~Liu and R.~Montgomery,
+\emph{A solution to Erd\H{o}s and Hajnal's odd cycle problem},
+J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 1191--1234, \texttt{arXiv:2010.15802}.
+
+\bibitem{SudakovVerstraete2008}
+B.~Sudakov and J.~Verstra\"{e}te,
+\emph{Cycle lengths in sparse graphs},
+Combinatorica \textbf{28} (2008), 357--372, \texttt{arXiv:0707.2117}.
+
+\bibitem{VanMaldeghem1998}
+H.~Van Maldeghem,
+\emph{Generalized Polygons},
+Monographs in Mathematics, vol.~93, Birkh\"{a}user, Basel, 1998.
+
+\end{thebibliography}
+
+\end{document}
