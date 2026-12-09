@@ -1,9 +1,16 @@
 {
-  "solver": "sat_inc_g_table.cpp (libcadical-dev 1.7.4, g++ 14.2.0 -O3) + cadical --lrat --no-binary + lrat-check",
+  "toolchain": {
+    "cadical_package": "Debian Trixie cadical / libcadical-dev 1.7.4-1+b1 (binary reports 1.7.3)",
+    "lrat_check_package": "Debian Trixie drat-trim 0.0~git20240428.effa1dc-2 (upstream commit effa1dc; standard non-formally-verified checker)",
+    "solve_command": "cadical -q --lrat --no-binary <cnf> <lrat>",
+    "verify_command": "lrat-check <cnf> <lrat>",
+    "cnf_generator": "sat_direct_c8.cpp"
+  },
   "cross_validation": {
     "pure_python_enum_h3_to_h8": "EXACT MATCH (g(3)=3, g(4)=4, g(5)=6, g(6)=7, g(7)=9, g(8)=11)",
     "secondary_sat_encoder_h3_to_h8": "EXACT MATCH",
-    "lrat_verified_h4_to_h11": "ALL VERIFIED (c VERIFIED by lrat-check; h=11 via sat_direct_c8.cpp 417,390 clauses)"
+    "soundness_controls_h3_to_h10": "EXACT MATCH (sat_direct_c8.cpp)",
+    "lrat_verified_h4_to_h13": "ALL VERIFIED (c VERIFIED by lrat-check)"
   },
   "table": [
     {"h": 3, "g_h": 3, "status": "proved_optimal", "lrat": false, "basis": "2h-3 upper bound", "cactus": "3/2", "ratio": 1.5},
@@ -15,12 +22,51 @@
     {"h": 9, "g_h": 12, "status": "proved_optimal", "lrat": true, "elapsed_sec": 1.260, "cactus": "12/8", "ratio": 1.5},
     {"h": 10, "g_h": 14, "status": "proved_optimal", "lrat": true, "elapsed_sec": 2.141, "cactus": "14/9", "ratio": 1.555556},
     {"h": 11, "g_h": 15, "status": "proved_optimal", "lrat": true, "basis": "direct-C8 417,390 clauses (415,800 C8)", "cactus": "15/10", "ratio": 1.5},
-    {"h": 12, "g_h": 17, "status": "unsat_by_cadical", "lrat": false, "basis": "direct-C8 1,249,602 clauses (1,247,400 C8); force_d2=1 depends on g(11)=15; 896.33s, 331.85 MB RSS", "cnf_sha256": "756d8555cdd52120a77651c4210383f0e821cb200264c2a1ad3b3ca5588b0a11", "cactus": "17/11", "ratio": 1.545455},
-    {"h": 13, "g_h": 19, "status": "unsat_by_cadical", "lrat": false, "basis": "direct-C8 3,246,073 clauses (3,243,240 C8); standalone force_d2=0; 1141.86s, 863.62 MB RSS", "cnf_sha256": "28e59d22bc5396f86febc3300ec9371b1923e45a1906bcac5000ce8e82083cdd", "cactus": "19/12", "ratio": 1.583333},
-    {"h": 14, "g_h_lower": 20, "status": "lower_bound_timeout_120s", "lrat": false, "cactus": "20/13", "ratio": 1.538462},
-    {"h": 15, "g_h_lower": 22, "status": "lower_bound_timeout_120s", "lrat": false, "cactus": "22/14", "ratio": 1.571429},
-    {"h": 16, "g_h_lower": 23, "status": "lower_bound_timeout_120s", "lrat": false, "cactus": "23/15", "ratio": 1.533333},
-    {"h": 18, "g_h_lower": 27, "status": "verified_witness_beats_19_12", "lrat": false, "cactus": "27/17", "ratio": 1.588235}
+    {
+      "h": 12,
+      "g_h": 17,
+      "status": "proved_optimal",
+      "lrat": true,
+      "basis": "direct-C8 1,249,602 clauses (1,247,400 C8); force_d2=1 depends on g(11)=15",
+      "cnf_sha256": "756d8555cdd52120a77651c4210383f0e821cb200264c2a1ad3b3ca5588b0a11",
+      "lrat_bytes": 542120422,
+      "lrat_sha256": "7bec927349a1546d9dad38e7e952038829b81a9ca374b29b8a83519da1db3eed",
+      "lrat_check_verdict": "c VERIFIED",
+      "lrat_check_time_sec": 170.17,
+      "lrat_check_log": "h12_k18_lrat_check.log",
+      "lrat_check_log_sha256": "3c5c4534a50428b485f9aeeebe86907962b3e690517d003b272f9b9c48783bbd",
+      "cactus": "17/11",
+      "ratio": 1.545455
+    },
+    {
+      "h": 13,
+      "g_h": 19,
+      "status": "proved_optimal",
+      "lrat": true,
+      "basis": "direct-C8 3,246,073 clauses (3,243,240 C8); standalone force_d2=0",
+      "cnf_sha256": "28e59d22bc5396f86febc3300ec9371b1923e45a1906bcac5000ce8e82083cdd",
+      "lrat_bytes": 574001596,
+      "lrat_sha256": "a52d25224ecf79ee179d1737fcb0d57531e8411975368969b4c084dc4b58c984",
+      "lrat_check_verdict": "c VERIFIED",
+      "lrat_check_time_sec": 195.19,
+      "lrat_check_log": "h13_k20_lrat_check.log",
+      "lrat_check_log_sha256": "7688d54477f5f9e75fe0eb11bb74f28785b7dcb913b39fd359a8cfaec53768bd",
+      "cactus": "19/12",
+      "ratio": 1.583333
+    },
+    {
+      "h": 14,
+      "g_h_lower": 20,
+      "status": "unresolved_12h_two_configs",
+      "lrat": false,
+      "basis": "k=21 (7,571,591 clauses) not resolved within 12 hours under default and --unsat --seed=2026 CaDiCaL configurations",
+      "cnf_sha256": "ea808f533e614776de69ce41db3003996ac64031ec5e52e7d4e5c28a859005be",
+      "cactus": "20/13",
+      "ratio": 1.538462
+    },
+    {"h": 15, "g_h_lower": 22, "status": "lower_bound_lazy_120s", "lrat": false, "cactus": "22/14", "ratio": 1.571429},
+    {"h": 16, "g_h_lower": 23, "status": "lower_bound_lazy_120s", "lrat": false, "cactus": "23/15", "ratio": 1.533333},
+    {"h": 18, "g_h_lower": 27, "status": "verified_witness_best_found", "lrat": false, "cactus": "27/17", "ratio": 1.588235}
   ],
   "new_champion_B18": {
     "h": 18,
