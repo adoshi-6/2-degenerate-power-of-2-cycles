@@ -43,7 +43,7 @@ c^* := \limsup_{n \to \infty} \max \left\{ \frac{|E(G)|}{n} : G \text{ is } 2\te
 \end{equation}
 A cactus of triangles is $2$-degenerate, has only $3$-cycles, and achieves density $3/2 = 1.5$. Thus $3/2 \le c^* \le 2$.
 
-The question matters for Erd\H{o}s Problem \#64 (the Erd\H{o}s--Gy\'{a}rf\'{a}s Conjecture: every graph with minimum degree at least~$3$ contains a cycle of length $2^k$). In a minimal counterexample $G$ on $n$ vertices, let $H = \{v : \deg(v) \ge 4\}$, $L = \{v : \deg(v) = 3\}$, $h = |H|$, and $L_i = \{v \in L : |N_G(v) \cap H| = i\}$. Define the auxiliary multigraph $M$ on vertex set $H$ with one edge $xy$ for each $v \in L_2$ whose $H$-neighbors are $\{x, y\}$. By Lemma~3.5 of Ducoffe and Dumitru~\cite{DucoffeDumitru2026}, $M$ is simple, $2$-degenerate, and has no cycle of length $2^k$ for any $k \ge 1$: a double edge ($2$-cycle) in $M$ yields a $4$-cycle in $G$, and any $\ell$-cycle in $M$ ($\ell \ge 3$) subdivides to a $2\ell$-cycle in $G$, excluding every power-of-$2$ length $\ell$ (while any subgraph of $M$ with minimum degree at least~$3$ would be a smaller counterexample). Using only the generic $2$-degenerate bound $|L_2| = |E(M)| \le 2h - 3$ together with $4h \le |L_1| + 2|L_2|$, their Theorem~3.7 yields $|L| \ge 2n/3 + 1$ (equivalently $h \le n/3 - 1$).
+This extremal problem connects directly to Erd\H{o}s Problem \#64 (the Erd\H{o}s--Gy\'{a}rf\'{a}s Conjecture~\cite{Erdos1993,Erdos1997}: every graph with minimum degree at least~$3$ contains a cycle of length $2^k$). In a minimal counterexample $G$ on $n$ vertices, let $H = \{v : \deg(v) \ge 4\}$, $L = \{v : \deg(v) = 3\}$, $h = |H|$, and $L_i = \{v \in L : |N_G(v) \cap H| = i\}$. Define the auxiliary multigraph $M$ on vertex set $H$ with one edge $xy$ for each $v \in L_2$ whose $H$-neighbors are $\{x, y\}$. By Lemma~3.5 of Ducoffe and Dumitru~\cite{DucoffeDumitru2026}, $M$ is simple, $2$-degenerate, and has no cycle of length $2^k$ for any $k \ge 1$: a double edge ($2$-cycle) in $M$ yields a $4$-cycle in $G$, and any $\ell$-cycle in $M$ ($\ell \ge 3$) subdivides to a $2\ell$-cycle in $G$, excluding every power-of-$2$ length $\ell$ (while any subgraph of $M$ with minimum degree at least~$3$ would be a smaller counterexample). Using only the generic $2$-degenerate bound $|L_2| = |E(M)| \le 2h - 3$ together with $4h \le |L_1| + 2|L_2|$, their Theorem~3.7 yields $|L| \ge 2n/3 + 1$ (equivalently $h \le n/3 - 1$).
 
 If $c^* < 2$ held, say $|E(M)| \le (2 - \varepsilon)h + O(1)$ for some $\varepsilon > 0$, then
 \[
@@ -303,7 +303,7 @@ Around $C_M$, the $r$ crossing edges join $r$ vertex-disjoint triangles $T_{v_0}
 \end{proof}
 
 \begin{remark}
-Proposition~\ref{prop:interval} gives sufficient conditions for cycle lengths in $G(D)$, not a description of all cycles: a simple cycle in $G(D)$ can project to a closed trail in $M$ that visits a hub $v$ twice (once through $v$ via its two outgoing arcs, once through its two incoming vertices). In the closed cylinder $G_{\mathrm{cyl}}$ of Section~3, each virtual arc along $C_M$ ($k_{\mathrm{virt}}$ of them) subdivides a crossing edge once more, shifting the interval rigidly to $[r + s + k_{\mathrm{virt}}, r + 2s + k_{\mathrm{virt}}]$.
+Proposition~\ref{prop:interval} gives sufficient conditions for cycle lengths in $G(D)$; $G(D)$ can contain additional cycles that project to closed trails in $M$ visiting a hub $v$ twice (once through $v$ via its two outgoing arcs, once through its two incoming vertices). In the closed cylinder $G_{\mathrm{cyl}}$ of Section~3, each virtual arc along $C_M$ ($k_{\mathrm{virt}}$ of them) subdivides a crossing edge once more, shifting the interval rigidly to $[r + s + k_{\mathrm{virt}}, r + 2s + k_{\mathrm{virt}}]$.
 \end{remark}
 
 \begin{corollary}[Orientation constraint to avoid powers of $2$]\label{cor:orient}
@@ -388,8 +388,8 @@ To test whether structured families exceed $27/17$ past $h = 70$, we tested $4{,
 
 \section{Open Questions, Self-Containment, and Claims Ladder}
 
-\subsection*{Self-containment}
-Every mathematical statement in this note is proved or described in the text. Statements resting on computation specify the algorithm and its inputs (Sections~2 and~3, plus the explicit edge list of $B_{18}$ in the Appendix). The companion repository holds only (i) certificates and logs too large to print (plus scripts to regenerate the bulk CNF, LRAT, and $265{,}000$-vertex edge files), and (ii) the code used. A reader can check the claims from the text alone, up to the bulk certificates, which are identified individually in Table~\ref{tab:claims}.
+\subsection*{Self-containment and AI-assistance disclosure}
+Lemma~\ref{lem:closure}, Proposition~\ref{prop:interval}, and Corollary~\ref{cor:orient} are proved in full in the text, and the $27$-edge list of $B_{18}$ is printed in the Appendix. The LRAT-verified UNSAT bounds ($542$\,MB at $h = 12$, $574$\,MB at $h = 13$) and the exhaustive $801{,}528$-edge criticality checks on $G_2$ and $G_4$ rest on bulk certificates archived via regeneration scripts and SHA-256 hashes in the companion repository, identified individually in Table~\ref{tab:claims}. AI assistance was used to draft SAT/C++ verification scripts, organize experimental tables, and edit the manuscript; all mathematical proofs, CNF encodings, peeler controls, and citations were audited independently.
 
 Two concrete questions remain open:
 \begin{enumerate}
@@ -438,6 +438,16 @@ In the natural vertex order $0, 1, \dots, 17$, every vertex $v$ has at most $2$ 
 G.~Ducoffe and B.~Dumitru,
 \emph{Towards a more structured search for Erd\H{o}s--Gy\'{a}rf\'{a}s counter-examples},
 preprint, \texttt{arXiv:2609.28594v1} (2026).
+
+\bibitem{Erdos1993}
+P.~Erd\H{o}s,
+\emph{On some of my favourite theorems},
+Quaestiones Math.\ \textbf{16} (1993), 333--350.
+
+\bibitem{Erdos1997}
+P.~Erd\H{o}s,
+\emph{Some old and new problems in various branches of combinatorics},
+Discrete Math.\ \textbf{165--166} (1997), 227--231.
 
 \bibitem{LiuMontgomery2023}
 H.~Liu and R.~Montgomery,
